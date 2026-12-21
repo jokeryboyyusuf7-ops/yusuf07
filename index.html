@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yusuf – BSc Computer Science Student</title>
+<meta name="claude:search" content="Personal portfolio website for Yusuf, a BSc Computer Science student. Sections cover an introduction, skills, sample projects and contact details. Clean single-page layout with light and dark themes, similar to a student developer resume site.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap');
+:root{--bg:#eef2f0;--ink:#14212b;--mute:#53636d;--accent:#0f766e;--hi:#f2c94c;--line:#c9d4d0;--card:#f8fbfa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--ink:#e8f0ee;--mute:#9db0b8;--accent:#4fd1c0;--hi:#f2c94c;--line:#25363f;--card:#16252d}}
+:root[data-theme="dark"]{--bg:#0f1a20;--ink:#e8f0ee;--mute:#9db0b8;--accent:#4fd1c0;--hi:#f2c94c;--line:#25363f;--card:#16252d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font-weight:800;font-size:1.1rem}
+nav div{display:flex;gap:20px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.hero{padding:7vh 0 9vh}
+.hero p.say{color:var(--mute);margin:0 0 4px;font-size:1.1rem}
+h1{font-size:clamp(5rem,26vw,15rem);line-height:.85;margin:0;font-weight:800;letter-spacing:-.05em}
+h1 span{background:linear-gradient(transparent 62%,var(--hi) 62%,var(--hi) 92%,transparent 92%)}
+.hero p.lead{max-width:34rem;font-size:1.25rem;margin:28px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:1.9rem;margin:0 0 22px;letter-spacing:-.02em}
+.about{max-width:38rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.skills h3{margin:0 0 8px;color:var(--accent);font-size:1.05rem}
+.skills ul{margin:0;padding:0;list-style:none;color:var(--mute)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.proj article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.proj h3{margin:0 0 6px;font-size:1.2rem}
+.proj p{margin:0 0 12px;color:var(--mute)}
+.tags{font-size:.9rem;color:var(--accent);font-weight:600}
+.edu{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.edu strong{font-size:1.2rem}
+.contact a.big{font-size:clamp(1.3rem,5vw,2.4rem);font-weight:800;text-decoration-color:var(--hi);text-decoration-thickness:4px;text-underline-offset:6px;word-break:break-all}
+footer{padding:28px 0 40px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:520px){nav div{gap:14px;font-size:.95rem}}
+/* preloader */
+.pl{position:fixed;inset:0;z-index:100;background:#14212b;color:#eef2f0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:pl-out .8s cubic-bezier(.77,0,.18,1) 2.3s forwards}
+.pl b{display:flex;overflow:hidden;padding:.05em .02em;font-size:clamp(2.5rem,14vw,5rem);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.pl b i{font-style:normal;display:inline-block;transform:translateY(110%);animation:pl-up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * .09s + .1s)}
+.pl .bar{width:min(240px,60vw);height:4px;background:#25363f;border-radius:4px;overflow:hidden}
+.pl .bar span{display:block;height:100%;background:#f2c94c;transform-origin:left;transform:scaleX(0);animation:pl-bar 1.9s cubic-bezier(.6,0,.3,1) .2s forwards}
+.pl small{font-variant-numeric:tabular-nums;color:#9db0b8;font-size:.95rem}
+@keyframes pl-up{to{transform:none}}
+@keyframes pl-bar{to{transform:scaleX(1)}}
+@keyframes pl-out{to{transform:translateY(-100%);visibility:hidden}}
+/* hero entrance */
+h1{overflow:hidden;padding:0 .05em .08em 0}
+h1 span{display:inline-block;transform:translateY(105%);background-repeat:no-repeat;background-size:0% 100%;animation:name-up .9s cubic-bezier(.2,.8,.2,1) 2.7s forwards,hl .8s ease-out 3.4s forwards}
+nav,.hero .say,.hero .lead,.hero .btns{opacity:0;transform:translateY(16px);animation:fade-up .7s ease-out forwards}
+nav{animation-delay:2.5s}.hero .say{animation-delay:2.5s}.hero .lead{animation-delay:3s}.hero .btns{animation-delay:3.2s}
+@keyframes name-up{to{transform:none}}
+@keyframes hl{to{background-size:100% 100%}}
+@keyframes fade-up{to{opacity:1;transform:none}}
+/* scroll reveal and hover */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.proj article.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),translate .25s ease,border-color .25s ease,box-shadow .25s ease}
+.proj article.in:hover{translate:0 -6px;border-color:var(--accent);box-shadow:0 14px 30px -14px rgba(15,118,110,.45)}
+.btn{transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-3px)}
+.skills li{transition:transform .2s ease,color .2s ease}
+.skills li:hover{transform:translateX(6px);color:var(--ink)}
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:50}
+@media (prefers-reduced-motion:reduce){.pl{display:none}h1 span{transform:none;background-size:100% 100%;animation:none}nav,.hero .say,.hero .lead,.hero .btns{opacity:1;transform:none;animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pl" aria-hidden="true"><b><i style="--i:0">Y</i><i style="--i:1">u</i><i style="--i:2">s</i><i style="--i:3">u</i><i style="--i:4">f</i></b><div class="bar"><span></span></div><small id="pct">0%</small></div>
+<div class="prog"></div>
+<div class="wrap">
+<nav><b>Yusuf</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+<p class="say">Hi, I’m</p>
+<h1><span>Yusuf</span></h1>
+<p class="lead">BSc Computer Science student who enjoys turning ideas into working software and learning something new with every project.</p>
+<div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+</header>
+
+<section id="about">
+<h2>About me</h2>
+<p class="about">I’m studying Computer Science at the undergraduate level, with a focus on programming fundamentals, data structures and web development. I like solving problems step by step, and I’m looking for internships and projects where I can learn from a team and contribute.</p>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+<div class="edu"><div><strong>BSc Computer Science</strong><br><span style="color:var(--mute)">Undergraduate degree, in progress</span></div><div style="color:var(--mute)">Add your college and years here</div></div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills">
+<div><h3>Languages</h3><ul><li>C and C++</li><li>Java</li><li>Python</li></ul></div>
+<div><h3>Web</h3><ul><li>HTML and CSS</li><li>JavaScript</li><li>Responsive design</li></ul></div>
+<div><h3>Foundations</h3><ul><li>Data structures and algorithms</li><li>SQL and databases</li><li>Git and GitHub</li></ul></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="proj">
+<article><h3>Student Management System</h3><p>A Java and SQL app to add, search and update student records.</p><span class="tags">Java · SQL</span></article>
+<article><h3>Personal Portfolio</h3><p>This responsive site, built with plain HTML and CSS with light and dark themes.</p><span class="tags">HTML · CSS</span></article>
+<article><h3>Task Tracker</h3><p>A simple web app to plan daily tasks and mark them done.</p><span class="tags">JavaScript</span></article>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Let’s work together</h2>
+<p style="color:var(--mute);margin-top:0">Send me an email and I’ll reply soon.</p>
+<a class="big" href="mailto:yusuf@example.com">yusuf@example.com</a>
+</section>
+
+<footer>© Yusuf. Built with care.</footer>
+</div>
+<script>
+(function(){
+var pct=document.getElementById('pct');
+if(pct){var t0=performance.now();(function tick(n){var p=Math.min(100,Math.round((n-t0)/21));pct.textContent=p+'%';if(p<100)requestAnimationFrame(tick)})(t0);requestAnimationFrame(function f(n){var p=Math.min(100,Math.round((n-t0)/21));pct.textContent=p+'%';if(p<100)requestAnimationFrame(f)})}
+var rv=document.querySelectorAll('section h2,.about,.edu,.skills>div,.proj article,.contact p,.contact .big');
+rv.forEach(function(el){el.classList.add('rv');el.style.setProperty('--d',(Array.prototype.indexOf.call(el.parentNode.children,el)*0.12)+'s')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('in')})}
+var bar=document.querySelector('.prog');
+function sc(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}
+addEventListener('scroll',sc,{passive:true});sc();
+})();
+</script>
+</body>
+</html>
